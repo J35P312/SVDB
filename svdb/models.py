@@ -13,6 +13,11 @@ def combine_cnv_types(types: Set[str]) -> str:
     return next(iter(types)) if len(types) == 1 else "CNV"
 
 
+def is_carrier_gt(gt: str) -> bool:
+    """True if a genotype string carries at least one ALT allele (allele index >= 1)."""
+    return any(a.isascii() and a.isdigit() and int(a) >= 1 for a in _GT_SEP.split(gt))
+
+
 def gt_type(alt_types: Tuple[str, ...], gt: str) -> Optional[str]:
     """Type carried by a genotype over alt_types; None if it carries no ALT allele."""
     types = {alt_types[int(a) - 1] for a in _GT_SEP.split(gt)

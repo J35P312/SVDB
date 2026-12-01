@@ -1,6 +1,6 @@
 import pytest
 
-from svdb.models import MergeVariant, VCFVariant
+from svdb.models import MergeVariant, VCFVariant, is_carrier_gt
 
 
 class TestVCFVariant:
@@ -87,3 +87,20 @@ class TestMergeVariant:
     def test_insertion_false_for_dup(self):
         v = self._make(event_type="DUP")
         assert not v.is_insertion()
+
+
+class TestIsCarrierGt:
+
+    @pytest.mark.parametrize(
+        "gt",
+        ["0/1", "1/0", "1|0", "1/1", "1|1", "./1", "1/.", ".|1", "1", "0/2", "1/2", "0/0/1"],
+    )
+    def test_carrier_genotypes(self, gt):
+        assert is_carrier_gt(gt)
+
+    @pytest.mark.parametrize(
+        "gt",
+        ["0/0", "0|0", "0", "./.", ".|.", ".", "0/.", "./0", "0|.", ".|0", "0/0/0", ""],
+    )
+    def test_non_carrier_genotypes(self, gt):
+        assert not is_carrier_gt(gt)

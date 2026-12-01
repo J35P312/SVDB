@@ -5,6 +5,7 @@ import numpy as np
 
 from . import database, ins_similarity, overlap_module, read_vcf, vcf_utils
 from .ins_similarity import cap_seq, decompress_ins_seq
+from .models import is_carrier_gt
 
 logger = logging.getLogger(__name__)
 
@@ -332,10 +333,9 @@ def queryVCFDB(DBvariants, query_variant, args, use_OCC_tag):
                     occ.append(sample_list[0])
                     frequency.append(sample_list[1])
                 else:
-                    for i in range(0, len(sample_list)):
-                        GT = sample_list[i]
-                        if not GT == "0|0" and not GT == "0/0":
-                            samples = samples | set([i])
+                    for i, GT in enumerate(sample_list):
+                        if is_carrier_gt(GT):
+                            samples.add(i)
     if use_OCC_tag:
         if occ:
             if not (chrA == chrB):

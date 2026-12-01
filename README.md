@@ -172,7 +172,7 @@ When the database was built with insertion sequence data (i.e. the INS table is 
 
 ## Query
 
-The query module is used to query one or more structural variant databases. Typically a database is constructed using the build module. However, since this module utilizes the genotype field of the structural variant database vcf to compute the frequency of structural variants, a wide range of files could be used as database. The query module requires a query vcf, as well as a database file (either multisample vcf or SVDB sqlite database):
+The query module is used to query one or more structural variant databases. Typically a database is constructed using the build module. However, since this module utilizes the genotype field of the structural variant database vcf to compute the frequency of structural variants, a wide range of files could be used as database. When counting carriers from `GT` fields, a sample is counted as a carrier only if its genotype contains an ALT allele (allele index >= 1). Reference and no-call genotypes (`0/0`, `0|0`, `./.`, `.`, `0`) are treated as non-carriers and `FRQ` is computed over all samples in the database. The query module requires a query vcf, as well as a database file (either multisample vcf or SVDB sqlite database):
 
 ```text
     svdb --query --help
