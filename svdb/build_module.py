@@ -5,6 +5,7 @@ import zlib
 from pathlib import Path
 
 from . import database, read_vcf, vcf_utils
+from .models import is_carrier_gt
 
 logger = logging.getLogger(__name__)
 
@@ -72,7 +73,7 @@ def _iter_vcf_variants(vcf_path: str):
                 yield stem, variant, variant.event_type
             else:
                 for sample_index, genotype in enumerate(variant.fmt["GT"]):
-                    if genotype not in ["0/0", "./."]:
+                    if is_carrier_gt(genotype):
                         event_type = variant.type_for_gt(genotype)
                         if event_type is not None:
                             yield sample_names[sample_index], variant, event_type
