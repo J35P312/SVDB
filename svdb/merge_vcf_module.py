@@ -51,7 +51,9 @@ def build_header(vcf_list, vcf_dictionary, args, command_line):
                         if len(vcf_columns) > 8 and not args.same_order:
                             for i, sample in enumerate(vcf_columns[9:]):
                                 sample_order[sample][vcf_dictionary[vcf]] = i
-                    elif "<ID=VARID," in line or "<ID=set," in line:
+                    elif not args.no_tag and ("<ID=VARID," in line or "<ID=set," in line):
+                        # replaced by the SVDB VARID and set definitions, unless --no_tag keeps
+                        # the input VARID and set values
                         continue
                     elif line[0] == line[1] and "=" in line:
                         if("ID=" in line and "##contig=<ID=" not in line):
